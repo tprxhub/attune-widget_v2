@@ -106,7 +106,7 @@ def _scenario(point: WeeklyProgressPoint, previous: WeeklyProgressPoint | None) 
 def _weekly_points(ordered: Sequence[Attempt]) -> list[WeeklyProgressPoint]:
     """One point per dose (Logic Spec):
 
-    * Dose Support Score is the flat average of the scores of every finished day, the Real-Life
+    * Dose Task Score is the flat average of the scores of every finished day, the Real-Life
       Try included. Unfinished days are not counted, and nothing is averaged across doses.
     * A dose is complete once its Real-Life Try is finished; before that it has no verdict.
     * It passes when at least 4 of the 5 practice days were finished with one reminder or less
@@ -258,7 +258,7 @@ def progress_summary(child_id: str, attempts: Sequence[Attempt], plan_id: str | 
         "holding_steady": "plateau",
         "needs_check_in": "decline",
     }.get(headline, "insufficient_data")
-    # Summary cards show the latest Play Dose's own Support Score, never an average across doses.
+    # Summary cards show the latest Play Dose's own Task Score, never an average across doses.
     in_plan = [point for point in doses if point.play_plan_id == current_plan_id]
     latest_support = in_plan[-1].support_score if in_plan else None
 

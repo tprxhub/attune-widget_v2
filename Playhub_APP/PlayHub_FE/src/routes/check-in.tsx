@@ -392,7 +392,7 @@ function CheckInPage() {
               </div>
               <div className="ph-card p-4">
                 <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-[0.12em] text-navy/45 uppercase">
-                  <Gauge className="h-3.5 w-3.5 text-blue" aria-hidden /> Support Score{" "}
+                  <Gauge className="h-3.5 w-3.5 text-blue" aria-hidden /> Task Score{" "}
                   <SupportScoreInfo />
                 </p>
                 <p className="mt-1 text-2xl font-bold text-blue">

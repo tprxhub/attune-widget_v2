@@ -135,8 +135,8 @@ function suggestionsFor(
   if (mode === "progress") {
     return [
       {
-        title: "This dose’s Support Score",
-        prompt: `What does ${child}’s Support Score for this Play Dose mean?`,
+        title: "This dose’s Task Score",
+        prompt: `What does ${child}’s Task Score for this Play Dose mean?`,
       },
       {
         title: "Ready for the next level?",
@@ -799,7 +799,7 @@ function emptyIntro(mode: AttuneMode | undefined, childName: string | undefined)
   if (mode === "regulation")
     return "Tell me what’s happening right now. If anyone may be in danger, call 999 (police) or 998 (ambulance) first.";
   if (mode === "progress")
-    return `I’ll explain ${child} Support Score, mood and level in plain words, and what might come next.`;
+    return `I’ll explain ${child} Task Score, mood and level in plain words, and what might come next.`;
   if (mode === "idea")
     return "Tell me what you’d like to practise. I’ll suggest one Activity and how to make it easier or harder.";
   return "From choosing the next Play Plan to understanding your member’s progress, I’m here to guide you and answer your questions along the way.";

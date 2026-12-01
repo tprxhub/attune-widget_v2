@@ -285,7 +285,7 @@ function PlayPulseLeadsPage() {
                     Goal
                   </th>
                   <th scope="col" className="px-4 py-3">
-                    Support Score
+                    Task Score
                   </th>
                   <th scope="col" className="px-4 py-3">
                     Areas
@@ -440,7 +440,7 @@ function AnswersModal({ row, onClose }: { row: PulseResultRow; onClose: () => vo
     >
       <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-navy/[0.04] px-4 py-3 text-sm">
         <span>
-          Support Score <b>{row.supportScore}%</b>
+          Task Score <b>{row.supportScore}%</b>
         </span>
         <span
           className={cn(

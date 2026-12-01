@@ -286,7 +286,7 @@ WINS = [
 
 TRY_NOTE = "Real-Life Try observed. Grip loosened towards the end; offer a thicker crayon next week."
 
-# One demo dose: (level, Day 1-5 support scores, Real-Life Try score or "skip", moods). A score is
+# One demo dose: (level, Day 1-5 task scores, Real-Life Try score or "skip", moods). A score is
 # the help given (0 on their own ... 100 hands-on); None means the child did not finish in 15 min.
 Dose = tuple[PlanLevel, list[int | None], int | None | str, list[int]]
 

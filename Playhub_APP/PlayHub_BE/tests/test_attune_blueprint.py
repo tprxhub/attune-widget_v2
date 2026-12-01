@@ -166,7 +166,7 @@ def test_the_briefing_has_the_plan_sequence_progress_and_play_pulse(client, plat
     assert "Steps of each Activity in the current Play Dose" in context
     assert "- Peg Power 1: Pinch pom-poms with tweezers / Drop them in the cup" in context
     assert "Progress in the current Play Plan" in context and "Dose 1 at Starter level" in context
-    assert "Latest Play Pulse" in context and "Support Score 53% (Needs Practice)" in context
+    assert "Latest Play Pulse" in context and "Task Score 53% (Needs Practice)" in context
     assert "Sensory: Needs Help" in context and "not a screener" in context
 
 

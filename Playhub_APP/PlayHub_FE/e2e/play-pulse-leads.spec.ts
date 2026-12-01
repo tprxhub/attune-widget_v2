@@ -44,7 +44,7 @@ async function takeCheck(page: Page, child: string) {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
     await page
-      .getByRole("button", { name: domain === 3 ? /See Support Score/ : /Next domain/ })
+      .getByRole("button", { name: domain === 3 ? /See Task Score/ : /Next domain/ })
       .click();
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   }
@@ -87,11 +87,11 @@ test("a guest fills the form once, sees the Progress-style result, and is saved"
   await form.getByRole("button", { name: /Unlock My Child’s Score/ }).click();
 
   const result = page.getByRole("region", { name: "Play Pulse result" });
-  await expect(result.getByText("Support Score", { exact: true })).toBeVisible();
+  await expect(result.getByText("Task Score", { exact: true })).toBeVisible();
   await expect(result.getByText(/^\d+%$/)).toBeVisible();
   await expect(result).toContainText(/stage, Noor is (showing|just starting)/);
-  // "What is the Support Score?" starts closed and opens on request.
-  const about = result.getByRole("button", { name: "What is the Support Score?" });
+  // "What is the Task Score?" starts closed and opens on request.
+  const about = result.getByRole("button", { name: "What is the Task Score?" });
   await expect(about).toHaveAttribute("aria-expanded", "false");
   await expect(result.getByText(/measures how well your child/)).toHaveCount(0);
   await about.click();

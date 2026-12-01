@@ -80,3 +80,15 @@ describe("homepage content migration", () => {
     expect(content.week.steps[1]?.body).toBe("Our custom Activity explanation.");
   });
 });
+
+describe("Task Score rename", () => {
+  test("saved copy that says Support Score shows Task Score", () => {
+    const saved = structuredClone(DEFAULT_HOMEPAGE_CONTENT);
+    saved.stories.quotes[0]!.quote = "Seeing the Support Score fall kept us going.";
+    saved.week.description = "Watch the support score drop.";
+    const merged = mergeHomepageContent(saved);
+    expect(merged.stories.quotes[0]!.quote).toBe("Seeing the Task Score fall kept us going.");
+    expect(merged.week.description).toBe("Watch the task score drop.");
+    expect(JSON.stringify(mergeHomepageContent(null))).not.toContain("Support Score");
+  });
+});

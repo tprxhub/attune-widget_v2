@@ -76,7 +76,7 @@ test("family Check-In persists and immediately updates Progress", async ({ page 
   await page.goto("/progress");
   await expect(page.getByRole("heading", { name: "Progress", exact: true })).toBeVisible();
   await expect(
-    page.getByRole("img", { name: /Support Score for each Play Dose in this Play Plan/ }),
+    page.getByRole("img", { name: /Task Score for each Play Dose in this Play Plan/ }),
   ).toBeVisible();
   const nextSteps = page.getByRole("region", { name: "Progress insights" });
   // Next steps describe the assigned plan, not the other plan logged above; no placeholder steps.
@@ -103,7 +103,7 @@ test("family Check-In persists and immediately updates Progress", async ({ page 
 
   await page.reload();
   await expect(
-    page.getByRole("img", { name: /Support Score for each Play Dose in this Play Plan/ }),
+    page.getByRole("img", { name: /Task Score for each Play Dose in this Play Plan/ }),
   ).toBeVisible();
 });
 
@@ -857,7 +857,7 @@ test("Super Admin gets a scannable progress overview with filters and details", 
   for (const label of ["Members", "Check-ins", "Need attention"]) {
     await expect(page.getByText(label, { exact: true }).first()).toBeVisible();
   }
-  await expect(page.getByText("Support Score", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Task Score", { exact: true })).toHaveCount(0);
   await expect(page.getByText(/\bGAS\b/)).toHaveCount(0);
 
   // Column names appear once per table, not on every row.
@@ -875,7 +875,7 @@ test("Super Admin gets a scannable progress overview with filters and details", 
   await firstStatus.click();
   await expect(rows).toHaveCount(all);
 
-  // A row opens to the facts that are not already in the row, without exposing Support Score.
+  // A row opens to the facts that are not already in the row, without exposing Task Score.
   await rows.first().getByRole("button").first().click();
   await expect(page.getByText("Latest Play Dose", { exact: true })).toBeVisible();
   // One count: every logged session is a check-in.

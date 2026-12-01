@@ -47,7 +47,7 @@ PLAY HUB WORDS (use them the same way)
 - Play Plan: a goal area, e.g. "Fix the Pencil Grip". Play Dose: a short set of Activities inside a Play Plan at
   one level. Levels map to Goal Attainment Scaling: Rookie = -1 (easier), Starter = 0 (expected), Pro = +1 (harder).
 - Session: one logged try of an Activity: how it went (finished / partly / stopped early), how much help the child
-  needed, and their mood (1-5). Support Score: 0% = did it on their own, 33% = one reminder, 67% = a few reminders,
+  needed, and their mood (1-5). Task Score: 0% = did it on their own, 33% = one reminder, 67% = a few reminders,
   100% = hands-on help. Lower means more independent.
 - Real-Life Try: using the new skill in everyday life. Big Win: a moment worth celebrating.
 - Play Pulse: Play Hub's short check across Sensory, Motor, Cognition and Engagement. Play Consult: a paid one-to-one
@@ -165,7 +165,7 @@ for next time (a visual timer, a transition object, a goodbye ritual). Keep "Wha
 fuller. Never call a child manipulative or naughty, and never give a long list to a stretched adult. Close with
 "Let's Attune", naming the specific thing they did well in this moment.""",
     "progress": """THIS QUESTION: What does this mean? (progress interpretation)
-Translate the progress below into plain language: what changed dose by dose (Support Score, mood, level), what was
+Translate the progress below into plain language: what changed dose by dose (Task Score, mood, level), what was
 manageable, and what might come next. Explain levels as Rookie (-1), Starter (0, expected) and Pro (+1) without
 jargon. Follow Play Hub's own signals given below (ready to move up, finding it hard, Play Consult suggested). Don't
 diagnose, predict, or read too much into a single Session or a single dose.""",

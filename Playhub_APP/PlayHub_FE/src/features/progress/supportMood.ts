@@ -57,7 +57,7 @@ export interface Celebration {
   wins: string[];
 }
 
-/** A cheerful, truthful headline for the child's week, from their Support Score and moods. */
+/** A cheerful, truthful headline for the child's week, from their Task Score and moods. */
 export function celebrate(
   name: string,
   supportScore: number | null,

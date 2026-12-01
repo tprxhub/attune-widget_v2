@@ -156,7 +156,7 @@ function HubProgressContent({ card, context }: CardContentProps) {
       <div className="hub-progress-list">
         {[
           ["Session history", CalendarCheck],
-          ["Support score", HeartHandshake],
+          ["Task score", HeartHandshake],
           ["Skill milestones", Sparkles],
         ].map(([label, Icon]) => {
           const RowIcon = Icon as LucideIcon;

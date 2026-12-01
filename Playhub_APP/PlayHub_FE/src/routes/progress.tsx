@@ -47,12 +47,12 @@ export const Route = createFileRoute("/progress")({
       {
         name: "description",
         content:
-          "Weekly Support Score and Mood trends across every Session, with a plain-language read of what's happening.",
+          "Weekly Task Score and Mood trends across every Session, with a plain-language read of what's happening.",
       },
       { property: "og:title", content: "Progress — Play Hub" },
       {
         property: "og:description",
-        content: "Weekly Support Score and Mood trends across every logged Session.",
+        content: "Weekly Task Score and Mood trends across every logged Session.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

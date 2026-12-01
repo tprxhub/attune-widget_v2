@@ -41,7 +41,7 @@ function wrap(ctx: CanvasRenderingContext2D, value: string, width: number) {
 }
 
 /**
- * Draws the Play Pulse result as it looks on the page: the Support Score and its pill, the
+ * Draws the Play Pulse result as it looks on the page: the Task Score and its pill, the
  * summary, the four areas, and the "keep building" footer. 1080 px wide; the height follows the
  * text, so a long goal name or summary never gets cut off.
  */
@@ -130,9 +130,9 @@ export async function renderPlayPulseImage(input: PlayPulseShare): Promise<Blob>
   ctx.roundRect(cardX, PAD, cardW, cardBottom - PAD, 44);
   ctx.clip();
 
-  // Support Score, the percentage and the result pill.
+  // Task Score, the percentage and the result pill.
   ctx.textAlign = "center";
-  text("SUPPORT SCORE", W / 2, top + 6, 26, 700, C.label, 6);
+  text("TASK SCORE", W / 2, top + 6, 26, 700, C.label, 6);
   ctx.font = `800 190px ${font}`;
   const number = String(input.supportScore);
   const numberW = ctx.measureText(number).width;
@@ -216,6 +216,6 @@ export async function sharePlayPulseResult(input: PlayPulseShare) {
     blob,
     `play-hub-${slug(input.childName)}-play-pulse.png`,
     `${input.childName}’s Play Pulse`,
-    `${input.childName}’s Play Pulse Support Score for “${input.goalName}” on Play Hub.`,
+    `${input.childName}’s Play Pulse Task Score for “${input.goalName}” on Play Hub.`,
   );
 }

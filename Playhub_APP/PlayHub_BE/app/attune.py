@@ -447,7 +447,7 @@ def progress_context(db: Session, child: Child) -> list[str]:
     points = [p for p in summary.weekly_points if p.play_plan_id == summary.current_play_plan_id][-6:]
     if not points:
         return []
-    lines = ["Progress in the current Play Plan (oldest first; Support Score: lower = more independent):",
+    lines = ["Progress in the current Play Plan (oldest first; Task Score: lower = more independent):",
              f"- Overall: {HEADLINE.get(summary.headline_status, summary.headline_status)}"]
     for p in points:
         support = f"{round(p.support_score)}%" if p.support_score is not None else "not enough finished days"
@@ -456,7 +456,7 @@ def progress_context(db: Session, child: Child) -> list[str]:
         level = p.level.value
         lines.append(
             f"- Dose {p.week_number} at {level.title()} level ({_gas(level)}), {p.week_start}–{p.week_end}: "
-            f"Support Score {support}, mood {mood}, practice days finished {p.finished_count}/5, "
+            f"Task Score {support}, mood {mood}, practice days finished {p.finished_count}/5, "
             f"Real-Life Try {'passed' if p.real_life_try_passed else 'not passed yet'}, {verdict}"
         )
     if summary.fast_track_offered:
@@ -486,7 +486,7 @@ def play_pulse_context(db: Session, child: Child) -> list[str]:
     return [
         f"Latest Play Pulse ({_as_utc(result.created_at).date().isoformat()}, as a "
         f"{PULSE_BAND.get(result.age_band, result.age_band)}, goal: {result.goal_name}): "
-        f"Support Score {result.support_score}% ({PULSE_TIER.get(result.tier, result.tier)}); {domains}. "
+        f"Task Score {result.support_score}% ({PULSE_TIER.get(result.tier, result.tier)}); {domains}. "
         "This is Play Hub's own quick check, not a screener: never call it a diagnosis or an assessment score."
     ]
 

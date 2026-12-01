@@ -7,6 +7,7 @@ environment: they are secrets and are never shown or changed here.
 """
 from __future__ import annotations
 
+import json
 from typing import Any
 
 from pydantic import BaseModel, Field, ValidationError, field_validator
@@ -122,13 +123,20 @@ def stored_changes(db: Session) -> dict[str, Any]:
     return dict(row.content) if row and isinstance(row.content, dict) else {}
 
 
+def _renamed(changes: dict[str, Any]) -> dict[str, Any]:
+    """Saved instructions written before the score was renamed say "Support Score"; Attune now
+    sees "Task Score" everywhere, so its prompt and its context agree."""
+    text = json.dumps(changes).replace("Support Score", "Task Score").replace("support score", "task score")
+    return json.loads(text)
+
+
 def load(db: Session) -> AttuneConfig:
     """The settings in force: the defaults with any saved changes on top. A saved value that no
     longer passes validation (for example after a limit changed in code) falls back to its default
     rather than switching Attune off."""
     base = defaults().model_dump()
     config = base
-    for key, value in stored_changes(db).items():
+    for key, value in _renamed(stored_changes(db)).items():
         candidate = _merge(config, {key: value})
         try:
             AttuneConfig.model_validate(candidate)

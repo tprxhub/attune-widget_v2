@@ -40,7 +40,7 @@ const DOMAIN_DOT: Record<PlayPulseDomain, string> = {
 };
 
 /**
- * The Play Pulse result: the Support Score and what it means, the four areas, and the next step.
+ * The Play Pulse result: the Task Score and what it means, the four areas, and the next step.
  */
 export function PulseResultCard({
   childName,
@@ -99,7 +99,7 @@ export function PulseResultCard({
       >
         <div className="px-[34px] pt-[38px] pb-6">
           <p className="text-center text-[13px] font-bold tracking-[0.22em] text-[#8c9bb5] uppercase">
-            Support Score
+            Task Score
           </p>
           <p
             className={cn(
@@ -131,7 +131,7 @@ export function PulseResultCard({
               className="flex w-full items-center gap-1.5 rounded-xl px-4 py-3 text-left text-[15px] font-bold text-navy"
             >
               <Info className="h-4 w-4 shrink-0 text-[#3a6db5]" aria-hidden />
-              <span className="flex-1">What is the Support Score?</span>
+              <span className="flex-1">What is the Task Score?</span>
               <ChevronDown
                 className={cn("h-4 w-4 shrink-0 transition-transform", aboutOpen && "rotate-180")}
                 aria-hidden
@@ -140,7 +140,7 @@ export function PulseResultCard({
             {aboutOpen && (
               <div id="support-score-about" className="px-4 pb-3">
                 <p className="text-sm leading-[1.75] text-navy/75">
-                  The Support Score measures how well your child uses their sensory, motor, and
+                  The Task Score measures how well your child uses their sensory, motor, and
                   cognitive skills to interact, play, and navigate everyday activities.
                 </p>
                 <p className="mt-2 text-sm leading-[1.75] text-navy/75">

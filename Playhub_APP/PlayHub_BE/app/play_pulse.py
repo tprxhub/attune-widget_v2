@@ -338,7 +338,7 @@ def list_results(
 
 EXPORT_COLUMNS = [
     "Submitted (UTC)", "Name", "Email", "Phone", "Source", "Child", "Age band", "Goal",
-    "Support Score (%)", "Result", "Areas on track", *DOMAINS, "Answers",
+    "Task Score (%)", "Result", "Areas on track", *DOMAINS, "Answers",
 ]
 
 

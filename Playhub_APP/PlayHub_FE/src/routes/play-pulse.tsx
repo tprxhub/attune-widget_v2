@@ -406,7 +406,7 @@ function QuizScreen({
       </div>
 
       <PrimaryButton disabled={!ready} onClick={() => dispatch(quizAdvanced({ revealResult }))}>
-        {domainIndex === DOMAINS.length - 1 ? "See Support Score" : "Next domain"}
+        {domainIndex === DOMAINS.length - 1 ? "See Task Score" : "Next domain"}
         <ArrowRight className="h-5 w-5" aria-hidden />
       </PrimaryButton>
     </section>

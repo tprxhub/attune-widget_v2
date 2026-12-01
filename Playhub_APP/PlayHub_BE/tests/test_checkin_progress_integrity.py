@@ -86,7 +86,7 @@ def test_checkin_is_persisted_and_progress_is_calculated_from_authoritative_data
     assert summary["activities_completed"] == 1
     assert summary["average_completion_score"] == 3.33
     assert summary["average_mood_score"] == 4
-    # The Support Score belongs to a Play Dose's Day 1-5 and Real-Life Try; an activity without a
+    # The Task Score belongs to a Play Dose's Day 1-5 and Real-Life Try; an activity without a
     # day is still logged and counted above, but it is not a dose day, so there is no score yet.
     assert summary["support_score"] is None
     assert summary["last_check_in"] == str(date.today() - timedelta(days=1))

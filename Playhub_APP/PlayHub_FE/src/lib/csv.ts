@@ -39,7 +39,7 @@ export function childProgressCsv(child: Child, report: ProgressReport, attempts:
     ["Headline", report.headline],
     ["Sessions", report.totalSessions],
     ["Activities Completed", report.activitiesCompleted],
-    ["Support Score", report.supportScore ?? ""],
+    ["Task Score", report.supportScore ?? ""],
     ["Last check-in", report.lastCheckIn ? fmtDate(report.lastCheckIn) : ""],
     [],
     [
@@ -48,7 +48,7 @@ export function childProgressCsv(child: Child, report: ProgressReport, attempts:
       "Level",
       "Finish status",
       "Help level",
-      "Support Score",
+      "Task Score",
       "Mood",
       "Big Win",
       "Source",

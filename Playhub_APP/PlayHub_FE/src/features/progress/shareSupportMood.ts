@@ -148,7 +148,7 @@ export async function renderSupportMoodImage({
   ctx.fillText(tag, W / 2, 98, W - 200);
   text(cheer.message, W / 2, 252, 32, 600, MUTED);
 
-  // Rings: Support Score outside, mood inside, the latest mood's face in the middle.
+  // Rings: Task Score outside, mood inside, the latest mood's face in the middle.
   const cx = W / 2;
   const cy = 600;
   const average = averageMood(moods);
@@ -254,7 +254,7 @@ export async function shareSupportMoodCard(input: {
     blob,
     `play-hub-${slug(input.childName)}-support-mood.png`,
     `${input.childName}’s Play Hub week`,
-    `${input.childName}’s Support Score and mood this week on Play Hub.`,
+    `${input.childName}’s Task Score and mood this week on Play Hub.`,
   );
 }
 

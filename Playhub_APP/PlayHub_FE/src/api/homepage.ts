@@ -224,7 +224,7 @@ export const DEFAULT_HOMEPAGE_CONTENT: HomepageContent = {
     quotes: [
       {
         quote:
-          "A short routine after breakfast is the one we have managed to keep. Seeing the Support Score fall as less help was needed kept us going.",
+          "A short routine after breakfast is the one we have managed to keep. Seeing the Task Score fall as less help was needed kept us going.",
         name: "Amira's mum",
         role: "Family account",
       },
@@ -270,7 +270,16 @@ export const MAX_QUOTES = 6;
  * text. The API validates on save, but the page should never break on an older or partial copy.
  */
 export function mergeHomepageContent(stored: unknown): HomepageContent {
-  const content = merge(DEFAULT_HOMEPAGE_CONTENT, stored);
+  // The score was renamed from "Support Score" to "Task Score"; saved copy follows the new name.
+  const renamed =
+    stored === undefined
+      ? stored
+      : (JSON.parse(
+          JSON.stringify(stored)
+            .replace(/Support Score/g, "Task Score")
+            .replace(/support score/g, "task score"),
+        ) as unknown);
+  const content = merge(DEFAULT_HOMEPAGE_CONTENT, renamed);
   content.schools.body = content.schools.body
     .replace(/\bSeats\b/g, "Licenses")
     .replace(/\bseats\b/g, "licenses")

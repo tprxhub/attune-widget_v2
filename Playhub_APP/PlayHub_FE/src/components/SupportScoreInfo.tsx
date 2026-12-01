@@ -6,11 +6,11 @@ import { cn } from "@/lib/utils";
 export const SUPPORT_SCORE_DEFINITION =
   "How much help was needed in the latest Play Dose, averaged across its finished sessions. 0% means on their own; 33% one reminder; 67% a few reminders; 100% hands-on help. A lower score means more independence. Unfinished sessions are excluded.";
 
-/** "i" icon that explains the Support score on hover or keyboard focus. */
+/** "i" icon that explains the Task score on hover or keyboard focus. */
 export function SupportScoreInfo({
   className,
   description = SUPPORT_SCORE_DEFINITION,
-  label = "How Support Score is calculated",
+  label = "How Task Score is calculated",
 }: {
   className?: string;
   description?: string;

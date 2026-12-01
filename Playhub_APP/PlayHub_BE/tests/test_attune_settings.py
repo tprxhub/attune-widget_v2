@@ -192,3 +192,18 @@ def test_the_share_note_uses_the_saved_summary_instructions(client, platform_adm
     note = client.post(f"/api/v1/attune/messages/{answer['id']}/summary", headers=family)
     assert note.status_code == 200, note.text
     assert model[-1]["instructions"] == "Write one friendly sentence only."
+
+
+def test_saved_instructions_use_the_new_task_score_name(client, platform_admin):
+    from app import attune_config
+    from app.database import get_db
+    from app.main import app
+    from app.models import SiteContent
+
+    db = next(app.dependency_overrides[get_db]())
+    text = attune_config.defaults().instructions + "\nAlways explain the Support Score gently."
+    db.add(SiteContent(key=attune_config.KEY, content={"instructions": text}))
+    db.commit()
+    loaded = attune_config.load(db)
+    assert "Support Score" not in loaded.instructions
+    assert "Always explain the Task Score gently." in loaded.instructions

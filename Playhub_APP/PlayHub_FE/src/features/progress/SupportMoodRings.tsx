@@ -104,7 +104,7 @@ export function Confetti() {
 
 export { Ring } from "./ProgressRing";
 
-/** Shareable Support Score and Mood rings with the Play Hub message at their centre. */
+/** Shareable Task Score and Mood rings with the Play Hub message at their centre. */
 export function SupportMoodRings({
   childName,
   supportScore,

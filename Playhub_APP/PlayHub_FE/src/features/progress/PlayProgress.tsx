@@ -11,12 +11,12 @@ import { fmtDate, fmtDateRange, fmtShortDate } from "@/lib/format";
  * Play Progress, as the "Logic Spec for Dev" and the play-progress.html reference describe it:
  *
  *  Chart 1 "Within a Play Dose": every day of one dose (Day 1-5, then the Real-Life Try), each its
- *  own point, no averaging. Header badge = that dose's Support Score.
- *  Chart 2 "Within a Play Plan": one point per dose, in order, each that dose's own Support Score.
+ *  own point, no averaging. Header badge = that dose's Task Score.
+ *  Chart 2 "Within a Play Plan": one point per dose, in order, each that dose's own Task Score.
  *  Header badge = a plain "Doses passed" tally.
  *
  * Up always means better: 0% (independent) is at the top, 100% (hands-on) at the bottom. Mood is
- * its own dashed line on the same axis and is never mixed into the Support Score.
+ * its own dashed line on the same axis and is never mixed into the Task Score.
  */
 
 const LEVEL_COLOR: Record<Level, string> = {
@@ -310,7 +310,7 @@ function DoseCard({
         }
         stat={
           <Stat
-            label="Support Score"
+            label="Task Score"
             value={dose.support === null ? null : `${Math.round(dose.support)}%`}
             title={
               complete
@@ -332,7 +332,7 @@ function DoseCard({
               width={width}
               height={height}
               role="img"
-              aria-label={`Support Score for each day of the ${dose.level} Play Dose`}
+              aria-label={`Task Score for each day of the ${dose.level} Play Dose`}
               className="block"
             >
               <Axes width={width} y={y} />
@@ -517,8 +517,7 @@ function PlanCard({
         }
       />
       <p className="mt-0.5 mb-2.5 text-[12.5px] text-[#5B6472]">
-        Each dose’s own Support Score, in the order it happened — Rookie, Starter, Pro, and any
-        redo.
+        Each dose’s own Task Score, in the order it happened — Rookie, Starter, Pro, and any redo.
       </p>
       {!pageLayout && <MoodToggle checked={showMood} onChange={setLocalMood} />}
       <div ref={measure} className="w-full">
@@ -529,7 +528,7 @@ function PlanCard({
               width={width}
               height={height}
               role="img"
-              aria-label="Support Score for each Play Dose in this Play Plan"
+              aria-label="Task Score for each Play Dose in this Play Plan"
               className="block"
             >
               <Axes width={width} y={y} />
